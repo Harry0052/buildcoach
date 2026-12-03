@@ -28,7 +28,8 @@ def main() -> None:
             content = (args.archives / filename).read_bytes()
         else:
             request = urllib.request.Request(
-                record["download"], headers={"User-Agent": "BuildCoach open-data example; github.com/Harry0052/buildcoach"}
+                record["download"],
+                headers={"User-Agent": "BuildCoach open-data example; github.com/Harry0052/buildcoach"},
             )
             with urllib.request.urlopen(request, timeout=30) as response:
                 content = response.read(2_000_001)
