@@ -1,86 +1,76 @@
 # BuildCoach
 
-BuildCoach checks visible tag evidence for one practice kit, the Desk Ledge, and asks for another view when a required tag is hidden.
+[![Live demo](https://img.shields.io/badge/live-demo-146759)](https://buildcoach-demo.harrymalhi.chatgpt.site/)
+[![CI](https://github.com/Harry0052/buildcoach/actions/workflows/ci.yml/badge.svg)](https://github.com/Harry0052/buildcoach/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue.svg)](CHANGELOG.md)
+[![Coverage report](https://img.shields.io/badge/coverage-CI%20artifact-595d70.svg)](https://github.com/Harry0052/buildcoach/actions/workflows/ci.yml)
 
-It is a workshop aid for makers and instructors. A passing result does not show that a part is fastened, that a joint is square as a structure, or that the stand can hold weight. A visible tag is not proof of physical attachment.
+Check the visible tag evidence for one non-load-bearing cardboard practice kit,
+the Desk Ledge, and request a specific view when the evidence is missing.
 
-The shipped demo uses synthetic photographs generated in this repository. A separate phone-camera or printed-card run is not validated.
+**[Open the live evidence bench](https://buildcoach-demo.harrymalhi.chatgpt.site/).**
+Choose a kit check, add a second real photograph and see why an unrelated
+untagged cardboard stand cannot be verified. Then inspect a real calibration
+photograph with its measured pixel corners. The calibration board is not an
+assembly and the public viewer does not accept uploads.
 
-## What a check can say
+## Run it locally
 
-Each finding is one of:
+With Python 3.12, create an environment and install the development extras:
 
-- **supported** — the required tags are visible and agree with that rule
-- **visible mismatch** — the tags are visible and disagree with that rule, on a named image
-- **needs another view** — a required tag or a usable angle is missing, with a named view to take
-- **retake** — two clean views disagree, so neither one is kept
-
-The upright step, given only the top photo, stays incomplete and asks for the left side. Adding the left photo completes it when tag 1 is parallel to the base tag within 12 degrees.
-
-## Supported toolchain
-
-- Python 3.12 on Linux is the tested platform. Python 3.11 or newer should work.
-- Pinned packages are in `pyproject.toml`: `opencv-python-headless==4.12.0.88`, `numpy==2.2.6`, and, for development, `pytest==8.4.2` and `ruff==0.14.14`.
-- No account, no GPU, and no network call during a check.
-
-## Clean install
-
-From a fresh clone:
-
-```bash
+```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install -e '.[dev]'
 ```
 
-Runtime only, without the test tools:
+Then run `make demo` and open <http://127.0.0.1:8000>. The gallery is built
+locally from the same three source-licensed photographs, with no network
+access or model runtime needed after dependency setup.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
-```
+For your own photographs of the fixed Desk Ledge kit, use the loopback upload
+page:
 
-## Demo
-
-After setup, from the repository root:
-
-```bash
-python -m buildcoach demo --output out/demo
-```
-
-Expected result:
-
-- Occluded completions: `0`
-- Contradictory completions: `0`
-- Clear correct completions: `3` of `3` (`place-base`, `seat-complete`, `lip-ok`)
-- The command exits 0
-
-Reports:
-
-- `out/demo/demo.txt` and `out/demo/metric.json`
-- `out/demo/seat-top-only/report.txt` — top photo only, asks for the left side, not complete
-- `out/demo/seat-complete/report.txt` — left photo added, complete
-- `out/demo/seat-rotated/report.txt` — upright tag turned a quarter turn, visible mismatch
-
-The top-only prompt is: `Show the left side so tag 1 and the base tag are visible together.`
-
-## Other commands
-
-```bash
-python -m buildcoach validate src/buildcoach/fixtures/sessions/valid/place-base.json
-python -m buildcoach check src/buildcoach/fixtures/sessions/valid/seat-top-only.json --output out/one
+```sh
 python -m buildcoach serve --port 8765
 ```
 
-`validate` prints JSON and exits 0 for a usable session, or exits 2 with an error category for a bad one. `check` writes `report.json` and `report.txt` even when the step is not complete. The upload page is on `http://127.0.0.1:8765/` and is loopback only. Use Tab to reach the step control, the file fields, and the sample links. The text under the drawing lists the same tag corners as the overlay.
+The result includes the tag overlay and accompanying text. The printable tagged
+kit guide is [here](src/buildcoach/fixtures/guide/desk-ledge.svg). Do not use
+the tool to verify other models, load capacity, torque, hidden conditions,
+electrical or machinery assembly, or safety.
 
-Exit codes: `0` report or acceptance, `1` demo metric failed, `2` rejected input, `3` the report could not be written.
+## How it works
 
-## Kit and fixtures
+```mermaid
+flowchart LR
+  A[Photo] --> B[Normalize image and detect ArUco IDs]
+  B --> C[Classify view and measure relative tag geometry]
+  C --> D[Evidence status and requested angle]
+  D --> E[Text report and visual overlay]
+```
 
-The guide is `src/buildcoach/fixtures/guide/desk-ledge.svg`. Printable tag sheets are `src/buildcoach/fixtures/tags/`. Photos are synthetic, seed `20261123`, produced by `scripts/render_fixtures.py`. Checksums and terms are in `src/buildcoach/fixtures/MANIFEST.json`. No third-party photographs are included. Shapes and limits are in `docs/data-contract.md`. The hand calculation for the angle and the placement band is in `src/buildcoach/fixtures/oracle/worked-example.md`.
+Each rule can be supported, visibly mismatched, missing usable evidence, or need
+a retake when clean views conflict. A passing visual result is not proof that
+parts are attached or that the stand can hold weight. The [architecture](docs/ARCHITECTURE.md)
+and [data contract](docs/data-contract.md) describe the Python/OpenCV/NumPy core.
 
-## License and notices
+## Tests and release
 
-MIT. See `LICENSE`. Third-party package licenses are in `THIRD_PARTY.md`. Security reports: `SECURITY.md`. Contribution steps: `CONTRIBUTING.md`. Release notes: `CHANGELOG.md`.
+`make verify` checks Ruff format/lint, runs pytest with coverage and rebuilds the
+gallery. Original synthetic cases are regression tests only; they are not displayed
+as real observations. See [data provenance](docs/data-sources.md) and
+[validation scope](docs/validation.md). Positive completion for this custom kit
+has not been validated on real photos.
+
+The Pages workflow builds from `main` when **Settings → Pages → Source** is set to
+**GitHub Actions**. The free static demo linked above can be used without that
+setting. The public viewer is desktop and mobile web; optional vision-language
+and WebXR modes are out of scope for this release.
+
+## Contribute and license
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
+[Changes](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md).
+Software is MIT; the example photos retain their [separate licenses](docs/data-sources.md).

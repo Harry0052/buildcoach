@@ -84,3 +84,11 @@ A repeated or loosely placed tag must not become a completion.
 - View class uses the base tag's edge-length ratios, not a calibrated camera. It is a framing check for these synthetic photos.
 - The far-but-parallel upright can still show a supported orientation finding. The step stays incomplete because the layout rule fails.
 - No native sanitizer was run on the OpenCV wheel.
+
+## Public photograph evidence
+
+The public gallery's negative tests exercise all three kit checks on an
+untagged cardboard stand, with one and two photographs. A genuine printed
+board separately exercises marker IDs and corner coordinates but is never
+evaluated for completion. See [data sources](data-sources.md) for provenance.
+No claim is made about positive completion on real photos of the custom kit.

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1",
+  "inputs": [
+    {
+      "id": "stand-a",
+      "title": "Untagged cardboard stand",
+      "alt": "Unloaded stand folded from orange and white corrugated cardboard",
+      "filename": "stand-a.jpg",
+      "creator": "Wagner Tamanaha",
+      "source": "https://commons.wikimedia.org/wiki/File:Suporte_para_laptop_feito_com_caixa_de_papel%C3%A3o_(4875378849).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Suporte_para_laptop_feito_com_caixa_de_papel%C3%A3o_(4875378849).jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "original_sha256": "129eb73243f9b8fff2295383545291ad3c840972a33558aa264be4f33e722d37",
+      "crop": [585, 383, 1890, 1510],
+      "notes": "Photograph cropped to the stand, resized and metadata removed; no markers were added."
+    },
+    {
+      "id": "stand-b",
+      "title": "Stand with some surfaces obscured",
+      "alt": "Second photograph of the cardboard stand with several surfaces blocked from view",
+      "filename": "stand-b.jpg",
+      "creator": "Wagner Tamanaha",
+      "source": "https://commons.wikimedia.org/wiki/File:Suporte_para_laptop_feito_com_caixa_de_papel%C3%A3o_(4875379425).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/0/06/Suporte_para_laptop_feito_com_caixa_de_papel%C3%A3o_(4875379425).jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "original_sha256": "45dc22973b94b9d16cfc9c598a609765f7ee8cb778b8a7cd6f9ff234bb21e655",
+      "crop": [620, 330, 1925, 1457],
+      "notes": "Photograph cropped to exclude peripheral objects, resized and metadata removed; no markers were added."
+    },
+    {
+      "id": "calibration",
+      "title": "Printed ArUco calibration board",
+      "alt": "Real photograph of a white paper calibration board with printed black square tags",
+      "filename": "calibration.png",
+      "creator": "Jasprabhjit Mehami",
+      "source": "https://github.com/jmehami1/mex_ChArUco_Pose/blob/de2399b76941c89c6d492085393c5e7b0909520e/test_images/aruco_test.png",
+      "download": "https://raw.githubusercontent.com/jmehami1/mex_ChArUco_Pose/de2399b76941c89c6d492085393c5e7b0909520e/test_images/aruco_test.png",
+      "license": "MIT",
+      "license_url": "https://github.com/jmehami1/mex_ChArUco_Pose/blob/de2399b76941c89c6d492085393c5e7b0909520e/LICENSE",
+      "original_sha256": "949f7b368915c8b0de7633f6548fad0fd71378cc01bda271be88b0643659143a",
+      "crop": [237, 141, 597, 415],
+      "notes": "Photograph cropped to the printed target and metadata removed; no markers were added."
+    }
+  ]
+}

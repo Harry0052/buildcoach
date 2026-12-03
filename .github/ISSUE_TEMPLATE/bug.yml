@@ -1,0 +1,10 @@
+name: Report a bug
+description: Report a reproducible BuildCoach issue
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Include BuildCoach version and OS, command or example, expected and actual result. Do not attach private source material.
+    validations:
+      required: true
