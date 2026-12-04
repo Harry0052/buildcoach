@@ -19,6 +19,8 @@ dependencies = [
 dev = [
   "pytest==8.4.2",
   "ruff==0.14.14",
+  "coverage==7.10.7",
+  "Pillow==12.2.0",
 ]
 
 [project.scripts]

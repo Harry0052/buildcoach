@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The public gallery leads with a measurement from the three real photographs: 0 of 22 decoded tags on the printed board meet the 48 px scoring floor, and 0 of 6 kit checks complete on the two stand photographs.
+- Those counts are produced by the OpenCV build and asserted in tests. The page does not hard-code them.
+- The static demo uses relative asset paths so it loads at `/buildcoach/` on GitHub Pages. The ChatGPT Sites link stays as a second copy.
+- `docs/validation.md` now records the real-photograph counts separately from the synthetic regression fixtures.
+
 ## 0.1.0
 
 First working release of BuildCoach.

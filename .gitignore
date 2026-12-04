@@ -7,3 +7,7 @@ build/
 out/
 .ruff_cache/
 .playwright-mcp/
+
+target/
+.coverage
+coverage.xml

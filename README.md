@@ -1,86 +1,66 @@
 # BuildCoach
 
-BuildCoach checks visible tag evidence for one practice kit, the Desk Ledge, and asks for another view when a required tag is hidden.
+Language: **Python 3.12** (3.11 or newer), with OpenCV and NumPy.
 
-It is a workshop aid for makers and instructors. A passing result does not show that a part is fastened, that a joint is square as a structure, or that the stand can hold weight. A visible tag is not proof of physical attachment.
+**Live demo:** [https://harry0052.github.io/buildcoach/](https://harry0052.github.io/buildcoach/)
 
-The shipped demo uses synthetic photographs generated in this repository. A separate phone-camera or printed-card run is not validated.
+Secondary demo (same report, hosted separately): [https://buildcoach-demo.harrymalhi.chatgpt.site/](https://buildcoach-demo.harrymalhi.chatgpt.site/)
 
-## What a check can say
+[![CI](https://github.com/Harry0052/buildcoach/actions/workflows/ci.yml/badge.svg)](https://github.com/Harry0052/buildcoach/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](pyproject.toml)
 
-Each finding is one of:
+BuildCoach checks visible tag evidence for one non-load-bearing cardboard practice kit, the Desk Ledge, and asks for a named view when that evidence is missing. A passing result is not proof that a part is fastened or that the stand can hold weight.
 
-- **supported** — the required tags are visible and agree with that rule
-- **visible mismatch** — the tags are visible and disagree with that rule, on a named image
-- **needs another view** — a required tag or a usable angle is missing, with a named view to take
-- **retake** — two clean views disagree, so neither one is kept
+## Measured on three real photographs
 
-The upright step, given only the top photo, stays incomplete and asks for the left side. Adding the left photo completes it when tag 1 is parallel to the base tag within 12 degrees.
+On the committed 360×274 crop of a printed calibration board ([Jasprabhjit Mehami, MIT](docs/data-sources.md)), OpenCV `DICT_4X4_50` decodes **22** tags. Their mean sides run from **26.6 px to 36.6 px**. The kit scores a tag only at **48 px** or larger, so **0 of 22** decoded tags are large enough to score. The same dictionary decodes **0** tags in two photographs of a cardboard laptop stand ([Wagner Tamanaha, CC BY-SA 2.0](docs/data-sources.md)), rejects **23** square candidates, and completes **0 of 6** kit checks. The page reads these counts from the report the checker writes. They are locked by `tests/test_public_gallery.py`.
 
-## Supported toolchain
+This is not a pose-accuracy benchmark. No independent corner ground truth ships with these three files, so there is no pixel-error or false-positive rate to publish. Details, licenses, and the row count (3 photograph records) are in [docs/data-sources.md](docs/data-sources.md) and [docs/validation.md](docs/validation.md).
 
-- Python 3.12 on Linux is the tested platform. Python 3.11 or newer should work.
-- Pinned packages are in `pyproject.toml`: `opencv-python-headless==4.12.0.88`, `numpy==2.2.6`, and, for development, `pytest==8.4.2` and `ruff==0.14.14`.
-- No account, no GPU, and no network call during a check.
+![First screen of the evidence bench, showing that 0 of 22 decoded tags on a real printed board meet the 48 px scoring floor](docs/images/demo-desktop.png)
 
-## Clean install
+The calibration board is not an assembly. The public viewer does not accept uploads. Positive completion of this custom kit on a real photograph of the kit has not been measured.
 
-From a fresh clone:
+## Run it locally
 
-```bash
+```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install -e '.[dev]'
+make demo
 ```
 
-Runtime only, without the test tools:
+Open <http://127.0.0.1:8000>. To preview the GitHub Pages base path, run `make demo-base` and open <http://127.0.0.1:8000/buildcoach/>. Asset URLs are relative, so the same files work at the site root and under `/buildcoach/`.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
-```
+For your own photographs of the fixed Desk Ledge kit, use the loopback upload page:
 
-## Demo
-
-After setup, from the repository root:
-
-```bash
-python -m buildcoach demo --output out/demo
-```
-
-Expected result:
-
-- Occluded completions: `0`
-- Contradictory completions: `0`
-- Clear correct completions: `3` of `3` (`place-base`, `seat-complete`, `lip-ok`)
-- The command exits 0
-
-Reports:
-
-- `out/demo/demo.txt` and `out/demo/metric.json`
-- `out/demo/seat-top-only/report.txt` — top photo only, asks for the left side, not complete
-- `out/demo/seat-complete/report.txt` — left photo added, complete
-- `out/demo/seat-rotated/report.txt` — upright tag turned a quarter turn, visible mismatch
-
-The top-only prompt is: `Show the left side so tag 1 and the base tag are visible together.`
-
-## Other commands
-
-```bash
-python -m buildcoach validate src/buildcoach/fixtures/sessions/valid/place-base.json
-python -m buildcoach check src/buildcoach/fixtures/sessions/valid/seat-top-only.json --output out/one
+```sh
 python -m buildcoach serve --port 8765
 ```
 
-`validate` prints JSON and exits 0 for a usable session, or exits 2 with an error category for a bad one. `check` writes `report.json` and `report.txt` even when the step is not complete. The upload page is on `http://127.0.0.1:8765/` and is loopback only. Use Tab to reach the step control, the file fields, and the sample links. The text under the drawing lists the same tag corners as the overlay.
+The printable tagged kit guide is [src/buildcoach/fixtures/guide/desk-ledge.svg](src/buildcoach/fixtures/guide/desk-ledge.svg). Do not use the tool to verify other models, load capacity, torque, hidden conditions, electrical or machinery assembly, or safety.
 
-Exit codes: `0` report or acceptance, `1` demo metric failed, `2` rejected input, `3` the report could not be written.
+## How it works
 
-## Kit and fixtures
+```mermaid
+flowchart LR
+  A[Photo] --> B[Normalize image and detect ArUco IDs]
+  B --> C[Classify view and measure relative tag geometry]
+  C --> D[Evidence status and requested angle]
+  D --> E[Text report and visual overlay]
+```
 
-The guide is `src/buildcoach/fixtures/guide/desk-ledge.svg`. Printable tag sheets are `src/buildcoach/fixtures/tags/`. Photos are synthetic, seed `20261123`, produced by `scripts/render_fixtures.py`. Checksums and terms are in `src/buildcoach/fixtures/MANIFEST.json`. No third-party photographs are included. Shapes and limits are in `docs/data-contract.md`. The hand calculation for the angle and the placement band is in `src/buildcoach/fixtures/oracle/worked-example.md`.
+Each rule can be supported, visibly mismatched, missing usable evidence, or need a retake when clean views conflict. The [architecture](docs/ARCHITECTURE.md) and [data contract](docs/data-contract.md) describe the Python core.
 
-## License and notices
+## Tests
 
-MIT. See `LICENSE`. Third-party package licenses are in `THIRD_PARTY.md`. Security reports: `SECURITY.md`. Contribution steps: `CONTRIBUTING.md`. Release notes: `CHANGELOG.md`.
+`make verify` checks Ruff, runs pytest with coverage, and rebuilds the gallery. Original synthetic cases are regression tests only. On those fixtures the acceptance gates are 0 occluded completions, 0 contradictory completions, and 3 of 3 clear correct completions. Those gates are not observations about the three real photographs.
+
+The Pages workflow uses `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages`. It publishes when **Settings → Pages → Source** is **GitHub Actions**. The project site is [https://harry0052.github.io/buildcoach/](https://harry0052.github.io/buildcoach/).
+
+## Contribute and license
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md).
+
+Software is MIT. The example photographs keep their [separate licenses](docs/data-sources.md).

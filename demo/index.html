@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="BuildCoach measures visible ArUco tags on real photographs and withholds a kit result when the tags are missing or too small to score.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>BuildCoach | Evidence bench</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#headline">Skip to the measurement</a>
+<header>
+  <div class="shell bar">
+    <a class="brand" href="./">Build<span>Coach</span></a>
+    <nav class="nav" aria-label="Project">
+      <a href="evidence.json">Evidence JSON</a>
+      <a href="https://github.com/Harry0052/buildcoach">Source</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div id="opening">
+<section class="hero" aria-labelledby="headline">
+  <div class="shell hero-grid">
+    <div>
+      <p class="kicker" id="finding-kicker">Measuring the public photographs…</p>
+      <h1 id="headline">
+        <span class="figure" id="finding-figure">—</span>
+        <span class="title" id="finding-title">Reading the photographs.</span>
+      </h1>
+      <p id="finding-lead" class="lead"></p>
+      <p id="finding-source" class="source"></p>
+    </div>
+    <figure class="hero-photo">
+      <img id="hero-board" src="calibration.png" width="360" height="274" alt="Printed calibration board used for the measurement.">
+      <figcaption id="hero-credit"></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="band-wrap" aria-labelledby="stand-title">
+  <div class="shell band">
+    <h2 id="stand-title">Stand measurement loads with the report.</h2>
+    <p id="stand-lead"></p>
+  </div>
+</section>
+</div>
+<div class="shell">
+<section id="bench" aria-labelledby="bench-title">
+  <h2 id="bench-title">Evidence bench</h2>
+  <p id="status" role="status">Loading verified photograph reports…</p>
+  <noscript><p>JavaScript is required to show the measured counts. The same report is in <a href="evidence.json">evidence.json</a>.</p></noscript>
+  <div id="studio" hidden>
+    <div class="layout">
+      <div>
+        <label for="step">Choose a Desk Ledge check</label>
+        <select id="step"></select>
+        <label class="check"><input type="checkbox" id="second"> Include the second photograph</label>
+        <div class="photographs" id="photos"></div>
+      </div>
+      <article id="finding" aria-labelledby="result-title">
+        <p class="chip">Not verified</p>
+        <h3 id="result-title"></h3>
+        <p id="request" class="request"></p>
+        <ul id="rules"></ul>
+        <p class="note">These photographs show a different, untagged cardboard stand, not the Desk Ledge kit. Adding the second photo does not create kit evidence.</p>
+      </article>
+    </div>
+    <section class="calibrate" aria-labelledby="calibration-title">
+      <p class="kicker">Detector reference / not a kit</p>
+      <h2 id="calibration-title">Corners on the printed board</h2>
+      <p id="calibration-intro">Each outline is a tag OpenCV decoded. The mean side is the average of the four edges, in pixels of this crop.</p>
+      <div class="layout">
+        <figure><div class="capture">
+          <img id="board" alt="">
+          <svg id="overlay" aria-hidden="true"><polygon id="outline"></polygon></svg>
+        </div><figcaption id="board-credit"></figcaption></figure>
+        <div>
+          <label for="marker">Select a detected marker</label>
+          <select id="marker"></select>
+          <p id="corners" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+<footer>
+  <a href="evidence.json">Download evidence JSON</a>
+  <p>The page reads a report built by the Python checker. It does not upload a photo, call a model, or judge whether a joint can hold weight. Asset paths are relative so the same files load at the site root and at <span class="path">/buildcoach/</span>.</p>
+</footer>
+</div>
+</main>
+</body>
+</html>

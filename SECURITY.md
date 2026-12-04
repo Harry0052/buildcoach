@@ -16,5 +16,6 @@ Please include the version, the command you ran, and the kind of input that trig
 - Reject files over 8 MB, over 4096 px on a side, or over 8 million pixels, without resizing them.
 - Write `report.json` and `report.txt` only under the `--output` directory.
 - Serve the upload page on `127.0.0.1` only.
+- Publish the evidence gallery as static files. The page fetches only same-origin `evidence.json` and does not accept an upload.
 
 A mirrored photo, a repeated tag id, or an implausible tag layout is a failed check, not a successful assembly.

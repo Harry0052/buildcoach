@@ -1,5 +1,32 @@
 # Validation
 
+## Real photographs
+
+Measured by `python scripts/build_gallery.py` with `opencv-python-headless==4.12.0.88` (OpenCV 4.12.0) and `numpy==2.2.6`. The counts below are the `headline` object written to `out/site/evidence.json`. `tests/test_public_gallery.py` asserts them, so a detector change fails the test instead of leaving a stale number on the page.
+
+These are detector outputs on the three committed crops. They are not a pose-accuracy benchmark. No independent corner ground truth is published with these files, so this document does not report a pixel error, a false-positive rate, or a detection-recall percentage.
+
+| Measurement | Value |
+| --- | --- |
+| Photograph records in `examples/photographs/manifest.json` | 3 |
+| Stand photographs (Wagner Tamanaha, CC BY-SA 2.0) | 2 |
+| Decoded `DICT_4X4_50` tags on the stand crops | 0 |
+| Undecoded square candidates on the stand crops | 23 (13 in `stand-a.jpg`, 10 in `stand-b.jpg`) |
+| Kit step reports (3 steps × one photo and both photos) | 6 |
+| Completed stand reports | 0 |
+| Calibration photograph (Jasprabhjit Mehami, MIT) | 1 file, 360×274 px, 150,880 bytes |
+| Decoded tags on the calibration crop | 22 |
+| Undecoded square candidates on the calibration crop | 9 |
+| Kit minimum mean side | 48 px |
+| Calibration mean sides | 26.6 px to 36.6 px |
+| Decoded calibration tags at or above 48 px | 0 of 22 |
+
+`rejected_candidates` is the length of the rejected-quad list returned by `cv2.aruco.ArucoDetector.detectMarkers`. A decoded tag is under the floor when the mean of its four edges is strictly below `min_marker_side_px`. That is the same comparison the kit uses before it will score a tag. The calibration photograph is not passed through the kit completion rules. The size comparison is reported on its own, and the gallery does not mark that photograph complete.
+
+Reconfirmed on this workspace on 2026-12-04. The synthetic fixture run below was recorded earlier and is a separate set.
+
+## Synthetic regression fixtures
+
 Recorded 2026-11-23 on this workspace host.
 
 ## Environment
@@ -11,7 +38,7 @@ Recorded 2026-11-23 on this workspace host.
 | OpenCV | 4.12.0 via `opencv-python-headless==4.12.0.88` |
 | NumPy | 2.2.6 |
 | Fixture tree | 2.6 MB, 13 PNGs, 2,076,282 bytes of images |
-| Dataset | Synthetic only, seed `20261123`. Not a phone-camera set and not an external benchmark. |
+| Fixture set | Synthetic regression photos, seed `20261123`. Separate from the three real photographs above. Not a phone-camera set of the Desk Ledge kit. |
 
 Tolerances are the kit values: relative edge angle `0 ± 12` degrees, lip center `[0.62, -1.57]` base-tag widths with tolerance `[0.4, 0.4]`, minimum tag side 48 px, perspective deviation above 0.55 is not scored. Angle agreement between a photo and the same photo rolled with the camera must stay inside 2 degrees.
 
@@ -24,9 +51,9 @@ Command: `python -m buildcoach demo --output out/demo`
 | Occluded completions | 0 | 0 |
 | Contradictory completions | 0 | 0 |
 | Clear correct completions | 3 of 3 | 3 of 3 |
-| Demo elapsed | under 5.0 s | 0.159 s on this host; the test budget is 5.0 s |
+| Demo elapsed | under 5.0 s | 0.159 s on 2026-11-23; 0.164 s on the 2026-12-04 re-run. The test budget is 5.0 s |
 
-The 5 second budget is the time a workshop check of these 14 sessions should not exceed, including a slower CI runner. The measured run is far under it.
+The 5 second budget is the time a workshop check of these 14 sessions should not exceed, including a slower CI runner. Both measured runs are far under it.
 
 Case results from the same command and from `pytest`:
 
@@ -51,7 +78,7 @@ Case results from the same command and from `pytest`:
 | Oversized or non-image bytes | rejected | `oversized_input` or `unreadable_image` |
 | Grazing tag, deviation over 0.55 | no | `poor_perspective`, no angle emitted |
 
-`python -m pytest -q` — 28 passed in about 1 second, including the demo budget.
+`python -m pytest -q` — 32 passed in about 1 second on 2026-12-04, including the demo budget and the real-photograph headline.
 
 `python -m ruff check`, `ruff format --check`, and `python -m compileall` passed. This project does not compile its own C or C++ extension, so an address sanitizer job is not applicable. OpenCV is used as the pinned wheel.
 
@@ -80,7 +107,15 @@ A repeated or loosely placed tag must not become a completion.
 
 ## Residual limits
 
-- Printed cards and phone cameras were not measured. The app says so.
+- A phone-camera run of the printed Desk Ledge kit was not measured. The public gallery uses three other real photographs, described at the top of this file, and does not claim a positive kit completion on them.
 - View class uses the base tag's edge-length ratios, not a calibrated camera. It is a framing check for these synthetic photos.
 - The far-but-parallel upright can still show a supported orientation finding. The step stays incomplete because the layout rule fails.
 - No native sanitizer was run on the OpenCV wheel.
+
+## Public photograph evidence
+
+The measured counts for the three real photographs are at the top of this file.
+Provenance and licenses are in [data sources](data-sources.md). The gallery
+withholds completion on the untagged stand, and it does not treat the printed
+board as a finished kit. Positive completion of the custom kit on a real
+photograph of that kit has not been measured.

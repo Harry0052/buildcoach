@@ -1,0 +1,10 @@
+name: Suggest a change
+description: Suggest a kit, data, or documentation change
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Include the photograph source and licence if the suggestion adds data. Do not attach private photos.
+    validations:
+      required: true
