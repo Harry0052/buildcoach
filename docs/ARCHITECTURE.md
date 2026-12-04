@@ -14,3 +14,5 @@ kit's rules express relative orientation and location against the detected
 base marker, not an ungrounded 3D reconstruction. The public gallery only
 displays prebuilt reports. The independent calibration photograph calls
 the same marker detection function but is not passed to the kit rules.
+The first-screen counts are the `headline` object from that scan: decoded ids,
+rejected quads, and mean side length compared with the kit's 48 px floor.

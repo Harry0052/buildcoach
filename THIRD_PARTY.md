@@ -13,4 +13,6 @@ BuildCoach does not vendor these packages. `pip install` fetches them. Versions 
 
 The `DICT_4X4_50` bit patterns are generated locally from that OpenCV build. No OpenCV sample photos are included.
 
-Fixture photographs, the guide, and the tag sheets are original and use the repository MIT license. See `src/buildcoach/fixtures/MANIFEST.json`.
+Fixture photographs, the guide, and the tag sheets under `src/buildcoach/fixtures/` are original and use the repository MIT license. See `src/buildcoach/fixtures/MANIFEST.json`.
+
+The three public-gallery photographs under `examples/photographs/` are separate works. Their licenses and attribution are in `docs/data-sources.md` and `examples/photographs/CALIBRATION-LICENSE`.

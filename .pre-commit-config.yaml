@@ -2,7 +2,12 @@ repos:
   - repo: local
     hooks:
       - id: ruff
-        name: Ruff lint and format
+        name: Ruff lint
         entry: python -m ruff check
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: Ruff format
+        entry: python -m ruff format --check
         language: system
         types: [python]

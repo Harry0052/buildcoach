@@ -18,8 +18,13 @@ jobs:
       - run: |
           python -m pytest -q
           python scripts/build_gallery.py
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+      - name: Record Pages base path
+        run: echo "Pages base path is '${{ steps.pages.outputs.base_path }}'. Project Pages uses /buildcoach/; the site uses relative asset URLs."
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: out/site
   deploy:
