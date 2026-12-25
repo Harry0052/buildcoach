@@ -24,7 +24,7 @@ jobs:
       - name: Record Pages base path
         run: echo "Pages base path is '${{ steps.pages.outputs.base_path }}'. Project Pages uses /buildcoach/; the site uses relative asset URLs."
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
           path: out/site
   deploy:
